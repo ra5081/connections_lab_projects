@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Ghibli Films</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Jacquarda+Bastarda+9+Charted&family=Special+Elite&display=swap"
+        rel="stylesheet">
+</head>
+
+
+<body>
+    <!-- <img src="bg.jpg" alt="" id="background_image"/> -->
+
+
+    <!-- title page -->
+    <section id="title-page">
+        <!-- <img id="menu-bg" src="bg.jpg" alt="studio ghibli aesthetic background"> -->
+        <h1>Studio Ghibli Birth Month</h1>
+        <button id="enter-button" class="general_button">Enter</button>
+
+    </section>
+
+    <section id="birthday-page">
+
+        <div class="birthday_info">
+            <p>Enter your birthday month and find the 
+                'Studio Ghibli' Film you should watch! </p>
+
+            <div class="input_box">
+                    <label for="Birthday"> What Is Your Birthday Month:</label>
+                    <select name="months.dropdown" id="months-input">
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                        <div>
+                             <button id="film-button" class="general_button">Click For Your Movie</button>
+                    <!-- <p> <span id="filmTitle"></span> </p> -->
+
+                        </div>
+                   
+
+
+
+            </div>
+            
+        </div>
+
+
+        <div class="film_info">
+
+            <h3 class="film_name" id="f-name"></h3>
+
+            <p class="film_director" id="f-director"></p>
+
+            <p class="film_date" id="f-date"></p>
+
+            <p class="film_time" id="f-time"></p>
+
+            <p class="film_description" id="f-desc"></p>
+
+            <img id="f-poster" src="" />
+
+        </div>
+
+    </section>
+
+    <!-- audio -->
+    <audio id="background-music" loop>
+        <source src="myaudio.mp3" type="audio/mpeg">
+    </audio>
+
+</body>
+
+<script src="app.js"></script>
+</html>

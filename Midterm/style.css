@@ -1,0 +1,166 @@
+
+/* body css */
+
+body {
+    
+        /* Path to your image HELP FROM GOOGLE */
+    background-image: url('bg.jpg');
+
+    /* Center the image horizontally and vertically */
+    background-position: center center;
+
+    /* Prevent the image from repeating/tiling */
+    background-repeat: no-repeat;
+
+    /* Keep the background fixed in place when scrolling */
+    background-attachment: fixed;
+
+    /* Scale the image to completely fill the screen */
+    background-size: cover;
+
+    color: #bfd9cc;
+}
+
+
+/* title page */
+#title-page {
+    margin: 200px 100px 75px 100px;
+    font-size: 20px;
+    background-color: #529a7ccf;
+    flex-flow: column;
+    text-align: center;
+    padding: 30px 30px;
+    border-radius: 160px;
+    border: solid;
+    border-width: 6px;
+    padding-top: 40px;
+}
+
+#title-page.fade-out {
+    opacity: 0;
+}
+
+
+.general_button{
+   padding: 18px 40px;
+    cursor: pointer;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #C7DBCF;
+    background: center;
+        border: double;
+    border-radius: 20px;
+    padding: 10px 40px;
+    border-width: thick;
+
+     animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* below is the main directions */
+
+#birthday-page {
+    display: none;
+    flex: auto;
+    justify-content: center;
+    padding: 25px 100px
+}
+.birthday_info {
+    background-color: #529a7ccf;
+    margin: 60px 20px 60px 20px;
+    flex-flow: column;
+    text-align: center;
+    padding: 30px 30px;
+    font-size: 38px;
+    border-radius: 160px;
+    border: solid;
+    border-width: 6px;
+    text-wrap: balance;
+}
+
+#months-input{
+    background-color: #C7DBCF;
+    font-size: 20px;
+    border-radius: 9px;
+    text-align: center;
+    color: #529A7C;
+    padding: 6px;
+    
+}
+
+#film-button{
+    margin-top: 30px;
+    background-color: #C7DBCF;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #C7DBCF;
+    background: center;
+        border: double;
+    border-radius: 20px;
+    padding: 10px 40px;
+    border-width: thick;
+
+}
+
+.input_box{
+padding-bottom: 20px;
+
+}
+
+/* the output is below */
+
+.film_info {
+    text-align: -webkit-center;
+    font-size: x-large;
+    background: #529a7ce8;
+    justify-items: center;
+    border-radius: 20px;
+    border: double;
+    border-width: 8px;
+    text-wrap: balance;
+}
+
+.film_name {
+    padding-top: 40px;
+}
+
+#f-desc{
+    font-size: 19px;
+    margin: 50px;
+    text-align: center;
+}
+
+
+#f-poster{
+    width: 85%;
+    padding-bottom: 50px;
+
+    animation-duration: 3s;
+  animation-name: slide-in;
+}
+
+@keyframes slide-in {
+  from {
+    translate: 150vw 0;
+    scale: 200% 1;
+  }
+
+  to {
+    translate: 0 0;
+    scale: 100% 1;
+  }
+}
