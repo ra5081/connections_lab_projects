@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AND JUST LIKE THAT... 2026 — NYC Broadsheet Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Notable (Title Font), Libre Baskerville, Playfair Display, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Notable&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            newsprint: '#F6F2E6',
+            newsprintDark: '#EDE7D5',
+            newsprintInset: '#E4DEC9',
+            ink: '#111111',
+            muted: '#4A463F',
+            hairline: '#B8B09C',
+            crimson: '#C8102E',
+            crimsonDark: '#9E0B22',
+          },
+          fontFamily: {
+            notable: ['"Notable"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            body: ['"Libre Baskerville"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="paper-texture min-h-screen flex flex-col justify-between selection:bg-ink selection:text-newsprint py-0 sm:py-6 px-0 sm:px-4">
+
+  <!-- 2000s ANALOG FILM & NEWSPRINT GRAIN OVERLAY -->
+  <div class="newsprint-grain-overlay" aria-hidden="true"></div>
+
+  <!-- OUTER BROADSHEET NEWSPAPER SHEET -->
+  <div class="broadsheet-page max-w-6xl w-full mx-auto border-x-0 sm:border-2 border-ink flex-grow flex flex-col justify-between">
+
+    <!-- NEWSPAPER FRONT-PAGE MASTHEAD -->
+    <header class="bg-newsprint px-4 sm:px-8 pt-5 pb-3">
+      <!-- Top Broadsheet Ears + Masthead Title Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4 pb-4">
+        <!-- Left Newspaper Ear Box -->
+        <div class="hidden md:block md:col-span-3 border border-ink p-2.5 text-center bg-newsprintDark/50">
+          <p class="font-mono text-xs uppercase tracking-widest font-bold text-ink border-b border-ink pb-1 mb-1">
+            UPTOWN EDITION
+          </p>
+          <p class="font-body italic text-xs leading-snug text-muted">
+            “All the situationship tea fit to print across the five boroughs.”
+          </p>
+        </div>
+
+        <!-- Center Masthead Nameplate (Notable Font) -->
+        <div class="md:col-span-6 text-center">
+          <button type="button" onclick="resetStory()" class="group focus:outline-none w-full" title="Return to Front Page">
+            <h1 class="notable-regular text-2xl sm:text-4xl lg:text-[40px] leading-[1.08] tracking-tight text-ink group-hover:text-crimson transition-colors uppercase">
+              AND JUST LIKE THAT... 2026
+            </h1>
+          </button>
+        </div>
+
+        <!-- Right Newspaper Ear Box (Live Archetype Alignment) -->
+        <div class="md:col-span-3 border border-ink p-2.5 bg-newsprintDark/50">
+          <div class="flex justify-between items-center font-mono text-xs uppercase tracking-wider text-ink font-bold border-b border-ink pb-1 mb-1.5">
+            <span>ARCHETYPE INDEX</span>
+            <span id="leading-archetype-label" class="text-crimson">UNASSIGNED</span>
+          </div>
+          <div class="w-full h-2 bg-newsprint border border-ink overflow-hidden flex">
+            <div id="bar-rachel" class="h-full bg-amber-500 transition-all duration-500" style="width: 25%" title="Rachel"></div>
+            <div id="bar-jamey" class="h-full bg-crimson transition-all duration-500" style="width: 25%" title="Jamey"></div>
+            <div id="bar-carmen" class="h-full bg-ink transition-all duration-500" style="width: 25%" title="Carmen"></div>
+            <div id="bar-alex" class="h-full bg-emerald-700 transition-all duration-500" style="width: 25%" title="Alex"></div>
+          </div>
+          <div class="flex justify-between font-mono text-xs font-bold text-muted tracking-tighter mt-1">
+            <span>RAC</span>
+            <span>JAM</span>
+            <span>CAR</span>
+            <span>ALE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classic Double-Ruled Newspaper Dateline Ribbon -->
+      <div class="news-dateline-bar py-2 px-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-xs font-mono uppercase tracking-widest text-ink font-bold">
+        <span>ISSUE NO. 01 • NEW YORK CITY • DECEMBER 2026</span>
+        <span class="hidden lg:inline">CULTURE / NIGHTLIFE / SITUATIONSHIPS</span>
+        <span id="scene-indicator" class="text-crimson">FRONT PAGE</span>
+      </div>
+    </header>
+
+    <!-- MAIN NEWSPAPER BROADSHEET CANVAS -->
+    <main class="flex-grow px-4 sm:px-8 py-6 sm:py-8">
+
+      <!-- =================================================================== -->
+      <!-- INTRO / FRONT PAGE COVER SCREEN                                     -->
+      <!-- =================================================================== -->
+      <section id="intro-screen" class="animate-editorial">
+
+        <!-- Giant All-Caps Newspaper Banner Headline (Notable Font) -->
+        <div class="text-center pb-5 mb-6 border-b-2 border-ink stagger-fade delay-100">
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-crimson font-bold mb-2">
+            SEX &amp; THE CITY 2026 REBOOT • ISSUE 01
+          </p>
+          <h2 class="notable-regular text-2xl sm:text-4xl lg:text-[42px] leading-[1.15] tracking-tight text-ink uppercase mb-4">
+            SATURDAY MORNING DEBRIEFS, Birthday Partys In Manhattan &amp; CRASHING OUT ON THE COUCH
+          </h2>
+          <p class="font-body italic text-base sm:text-xl text-ink/90 max-w-3xl mx-auto leading-relaxed border-t border-hairline pt-3">
+            Can you survive 2026 as a city girl? Navigate brunch tea, situationship rules, Manhattan clubs, and 3:00 AM cravings to see which city girl you are: Rachel, Jamey, Carmen, or Alex.
+          </p>
+        </div>
+
+        <!-- Front-Page Broadsheet Grid: Left Main Feature Photo + Right "Related / Cast Dossier" Column -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-6 border-b-2 border-ink stagger-fade delay-220">
+          <!-- Left 8 Columns: Cover Photo & Lead Story -->
+          <div class="lg:col-span-8 lg:border-r lg:border-hairline lg:pr-6">
+            <figure class="border-2 border-ink bg-newsprintDark mb-4">
+              <img
+                src="city-5.jpg"
+                alt="Sex and the City 2026 Reboot Cover"
+                class="w-full max-h-[500px] object-cover object-top block newsprint-photo"
+              />
+              <figcaption class="px-3 py-1.5 border-t border-ink font-mono text-xs uppercase tracking-widest text-ink flex justify-between items-center bg-newsprint">
+                <span>COVER • ISSUE NO. 01</span>
+                <span>PHOTO: 2026 REBOOT COVER</span>
+              </figcaption>
+            </figure>
+
+            <!-- Byline Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-y border-ink font-mono text-xs sm:text-xs uppercase tracking-wider text-ink mb-4">
+              <span><strong>BY THE DESK OF RACHEL ALI</strong> • BRONX, NYC</span>
+              <span>EST. READ: <strong>5 MIN</strong> • <strong>10</strong> DECISION NODES</span>
+            </div>
+
+            <!-- Multi-Column Newspaper Lead Copy -->
+            <div class="newspaper-columns-2 font-body text-base sm:text-[17px] leading-[1.72] text-ink space-y-4 text-justify">
+              <p class="drop-cap">
+                It is Saturday morning in New York City, and four best friends are about to ensue a full New York City itinerary that starts with bottomless Drag Brunch, situationship and first-date debates, ending with a birthday party at the hottest club in Manhattan then ending right where every legendary Saturday in Queens belongs: crashed on Jamey’s couch in Astoria with <span class="underline decoration-crimson decoration-2 underline-offset-2">Sex and the City</span> humming in the background.
+              </p>
+              <p>
+                Every choice you make helps calibrate your archetype across the four core girls; click any name in the index to inspect her full dossier before the morning dispatch begins.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right 4 Columns: "THE FOUR CORE GIRLS" Newspaper Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col justify-between">
+            <div>
+              <div class="border-y-2 border-ink py-1.5 mb-3 text-center bg-newsprintDark">
+                <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-ink">
+                  THE CAST INDEX • CLICK TO INSPECT
+                </h3>
+              </div>
+
+              <div class="divide-y divide-hairline border-b border-ink">
+                <button type="button" onclick="openCharacterModal('rachel')" class="w-full text-left py-3 px-2 hover:bg-newsprintDark transition-colors flex items-start justify-between gap-2 group cursor-pointer">
+                  <div>
+                    <span class="font-serif font-black text-lg text-ink group-hover:text-crimson underline decoration-amber-500 decoration-2 underline-offset-4">Rachel</span>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mt-0.5">
+                      25 • Libra • Trinidadian &amp; Brazilian
+                    </p>
+                  </div>
+                  <span class="font-mono text-xs border border-ink px-1.5 py-0.5 uppercase group-hover:bg-ink group-hover:text-newsprint">FILE →</span>
+                </button>
+
+                <button type="button" onclick="openCharacterModal('jamey')" class="w-full text-left py-3 px-2 hover:bg-newsprintDark transition-colors flex items-start justify-between gap-2 group cursor-pointer">
+                  <div>
+                    <span class="font-serif font-black text-lg text-ink group-hover:text-crimson underline decoration-crimson decoration-2 underline-offset-4">Jamey</span>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mt-0.5">
+                      27 • Sagittarius • Black, Mexican &amp; Salvadorian
+                    </p>
+                  </div>
+                  <span class="font-mono text-xs border border-ink px-1.5 py-0.5 uppercase group-hover:bg-ink group-hover:text-newsprint">FILE →</span>
+                </button>
+
+                <button type="button" onclick="openCharacterModal('carmen')" class="w-full text-left py-3 px-2 hover:bg-newsprintDark transition-colors flex items-start justify-between gap-2 group cursor-pointer">
+                  <div>
+                    <span class="font-serif font-black text-lg text-ink group-hover:text-crimson underline decoration-ink decoration-2 underline-offset-4">Carmen</span>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mt-0.5">
+                      26 • Aries • Black &amp; Puerto Rican
+                    </p>
+                  </div>
+                  <span class="font-mono text-xs border border-ink px-1.5 py-0.5 uppercase group-hover:bg-ink group-hover:text-newsprint">FILE →</span>
+                </button>
+
+                <button type="button" onclick="openCharacterModal('alex')" class="w-full text-left py-3 px-2 hover:bg-newsprintDark transition-colors flex items-start justify-between gap-2 group cursor-pointer">
+                  <div>
+                    <span class="font-serif font-black text-lg text-ink group-hover:text-crimson underline decoration-emerald-700 decoration-2 underline-offset-4">Alex</span>
+                    <p class="font-mono text-xs uppercase tracking-wider text-muted mt-0.5">
+                      24 • Cancer • Jamaican
+                    </p>
+                  </div>
+                  <span class="font-mono text-xs border border-ink px-1.5 py-0.5 uppercase group-hover:bg-ink group-hover:text-newsprint">FILE →</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Small Print Weather / Horoscope Box -->
+            <div class="mt-4 border border-ink p-3 bg-newsprintDark/60 text-center">
+              <p class="font-mono text-xs uppercase tracking-widest font-bold text-ink border-b border-hairline pb-1 mb-1">
+                NYC NIGHTLIFE FORECAST
+              </p>
+              <p class="font-body italic text-xs text-muted">
+                Clear skies over Astoria; 100% chance of SLATE NYC shots, Deluxx Fluxx sweat, and 3:00 AM halal platters.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Bottom Broadsheet "ADVERTISEMENT / START SIMULATOR" Box (Inspired by Newspaper Bottom Ad) -->
+        <div class="mt-6 border-2 border-ink p-5 sm:p-7 bg-newsprintDark/70 flex flex-col md:flex-row items-center justify-between gap-6 stagger-fade delay-340">
+          <div class="text-center md:text-left">
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-crimson font-bold block mb-1">
+              INTERACTIVE CITY GIRL SIMULATOR
+            </span>
+            <h3 class="notable-regular text-xl sm:text-2xl text-ink uppercase tracking-tight mb-1">
+              START YOUR EDITION
+            </h3>
+            <p class="font-body italic text-base sm:text-lg text-ink/90">
+              Play through a Saturday in New York and unlock your personalized column.
+            </p>
+          </div>
+          <button type="button" onclick="startStory()" class="w-full md:w-auto shrink-0 bg-ink hover:bg-crimson text-newsprint font-mono text-xs uppercase tracking-widest font-bold px-8 py-4 border-2 border-ink transition-colors cursor-pointer shadow-[4px_4px_0px_#C8102E]">
+            Start Your Day →
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- STORY SCENE CONTAINER (NEWSPAPER DISPATCH EDITION)                  -->
+      <!-- =================================================================== -->
+      <section id="story-screen" class="hidden">
+        <!-- Dispatch Header Bar -->
+        <div id="scene-header-bar" class="flex flex-wrap items-center justify-between gap-2 border-y-2 border-ink py-2 px-3 bg-newsprintDark/60 mb-5 stagger-fade delay-100">
+          <span id="scene-timestamp" class="font-mono text-xs uppercase tracking-widest text-crimson font-bold">
+            01 / 10 • SATURDAY MORNING
+          </span>
+          <span id="scene-location" class="font-mono text-xs uppercase tracking-widest text-ink font-bold">
+            ASTORIA, QUEENS
+          </span>
+        </div>
+
+        <!-- Active Storyline Path Ribbon -->
+        <div id="branch-badge-wrapper" class="hidden mb-4 stagger-fade delay-100">
+          <span id="branch-badge" class="inline-block font-mono text-xs uppercase tracking-widest px-3 py-1 border border-ink bg-newsprintInset text-ink font-bold">
+            ACTIVE STORYLINE PATH
+          </span>
+        </div>
+
+        <!-- Scene Headline -->
+        <h2 id="scene-title" class="font-serif font-black text-3xl sm:text-5xl leading-[1.08] text-ink border-b border-ink pb-4 mb-5 stagger-fade delay-220">
+          Scene Title
+        </h2>
+
+        <!-- Scene Narrative Body (Multi-column newspaper prose) -->
+        <div id="scene-prose" class="newspaper-columns-2 space-y-4 font-body text-base sm:text-[17.5px] leading-[1.75] text-ink text-justify mb-7">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Editorial Question Box -->
+        <div id="scene-dilemma-box" class="border-y-2 border-ink bg-newsprintDark/80 p-4 sm:p-5 my-6 stagger-fade delay-460">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-crimson font-bold mb-1">
+            READER DISPATCH • DECISION NODE
+          </p>
+          <p id="scene-question" class="font-serif italic text-xl sm:text-2xl font-bold text-ink leading-snug">
+            Question prompt goes here?
+          </p>
+        </div>
+
+        <!-- Choices List (Crisp Newspaper Boxes or 2x2 Outfit Contact Sheet) -->
+        <div id="choices-container" class="space-y-3 mb-8 stagger-fade delay-580">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- EDITORIAL FIELD NOTE / SCENE REACTION PANEL -->
+        <div id="poll-feedback" class="hidden animate-editorial bg-newsprintDark border-2 border-ink p-5 sm:p-7 my-6 shadow-[5px_5px_0px_#111111]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-2.5 mb-4">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-crimson">
+              STORYLINE LOGGED • PRESS DISPATCH
+            </span>
+            <span id="poll-archetype-tag" class="font-mono text-xs font-bold uppercase px-2.5 py-0.5 bg-ink text-newsprint">
+              +1 RACHEL
+            </span>
+          </div>
+
+          <p id="poll-commentary" class="font-body italic text-base sm:text-lg text-ink leading-relaxed mb-6">
+            Editorial reaction blurb goes here.
+          </p>
+
+          <div class="flex justify-end">
+            <button type="button" id="next-scene-btn" onclick="nextScene()" class="w-full sm:w-auto bg-ink hover:bg-crimson text-newsprint font-mono text-xs uppercase tracking-widest font-bold px-6 py-3.5 border border-ink transition-colors cursor-pointer">
+              Continue Saturday →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- FINAL ENDING SCREEN: CUSTOM SUNDAY COLUMN & BREAKDOWN               -->
+      <!-- =================================================================== -->
+      <section id="ending-screen" class="hidden animate-editorial">
+        <!-- Top Result Banner -->
+        <div class="border-y-2 border-ink py-6 text-center mb-6 bg-newsprintDark/40 stagger-fade delay-100">
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-crimson font-bold mb-2">
+            ASTORIA COUCH VERDICT • SUNDAY EDITION
+          </p>
+          <h2 id="result-headline" class="notable-regular text-3xl sm:text-5xl text-ink uppercase leading-tight mb-3">
+            You Are Rachel
+          </h2>
+          <p id="result-subtitle" class="font-mono text-xs sm:text-xs uppercase tracking-widest text-muted font-bold">
+            LIBRA • 25 • NYU STUDENT • DIRECTOR OF COMMUNICATIONS &amp; PHOTOGRAPHER
+          </p>
+        </div>
+
+        <!-- Winning Character Profile Spotlight Card -->
+        <div id="result-profile-card" class="bg-newsprint border-2 border-ink p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 stagger-fade delay-220">
+          <img id="result-photo" src="" alt="Character portrait" class="w-28 h-28 sm:w-32 sm:h-32 object-cover object-top border-2 border-ink shrink-0 newsprint-photo" />
+          <div class="text-center sm:text-left">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+              <span id="result-archetype-badge" class="font-mono text-xs uppercase tracking-widest px-2.5 py-0.5 bg-crimson text-white font-bold">
+                ARCHETYPE DOSSIER
+              </span>
+              <span id="result-traits-badge" class="font-mono text-xs uppercase tracking-wider text-muted font-bold">
+                SIGN • AGE • ROLE
+              </span>
+            </div>
+            <h3 id="result-card-name" class="font-serif font-black text-2xl text-ink mb-2">
+              Character Name
+            </h3>
+            <p id="result-card-bio" class="font-body text-base sm:text-lg text-ink/90 leading-relaxed">
+              Character bio appears here.
+            </p>
+          </div>
+        </div>
+
+        <!-- Personal Archetype Breakdown -->
+        <div class="bg-newsprintDark border-2 border-ink p-5 sm:p-7 mb-8 stagger-fade delay-340">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink pb-2.5 mb-5">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-ink">
+              OFFICIAL ARCHETYPE TABULATION
+            </h3>
+            <span class="font-mono text-xs uppercase text-muted font-bold">11 NODES RECORDED</span>
+          </div>
+
+          <div id="archetype-bars-container" class="space-y-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Custom Generated Editorial Column -->
+        <article class="border-t-2 border-ink pt-6 mb-8 stagger-fade delay-460">
+          <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted font-bold mb-2">
+            <span>THE SUNDAY MORNING COLUMN</span>
+            <span>ASTORIA, QUEENS</span>
+          </div>
+
+          <h3 id="column-title" class="font-serif font-black text-2xl sm:text-3xl text-ink leading-snug mb-4">
+            “And I couldn’t help but wonder...”
+          </h3>
+
+          <blockquote id="column-pullquote" class="border-y-2 border-ink py-3 px-4 my-5 bg-newsprintDark/50 font-serif italic text-lg sm:text-xl text-ink text-center">
+            “Pull quote goes here.”
+          </blockquote>
+
+          <div id="custom-column-body" class="newspaper-columns-2 space-y-4 font-body text-base leading-[1.75] text-ink text-justify">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </article>
+
+        <!-- Share & Replay Actions -->
+        <div class="bg-newsprintDark border-2 border-ink p-5 flex flex-col sm:flex-row items-center justify-between gap-4 stagger-fade delay-580">
+          <button type="button" onclick="copyResultToClipboard()" class="w-full sm:w-auto bg-ink hover:bg-crimson text-newsprint font-mono text-xs uppercase tracking-widest font-bold px-6 py-3.5 border border-ink transition-colors cursor-pointer">
+            Copy Result for Group Chat
+          </button>
+          <button type="button" onclick="resetStory()" class="w-full sm:w-auto bg-newsprint border-2 border-ink hover:bg-ink hover:text-newsprint text-ink font-mono text-xs uppercase tracking-widest font-bold px-6 py-3.5 transition-colors cursor-pointer">
+            Replay Saturday ↺
+          </button>
+        </div>
+
+        <!-- Custom Toast Notification -->
+        <div id="copy-toast" class="hidden mt-4 text-center font-mono text-xs text-crimson font-bold uppercase tracking-wider">
+          ✓ Verdict copied to clipboard—paste it into the Astoria group chat.
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NEWSPAPER COLOPHON FOOTER -->
+    <footer class="border-t-2 border-ink bg-newsprintDark px-4 sm:px-8 py-4 mt-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono uppercase tracking-widest text-ink font-bold">
+        <div>
+          AND JUST LIKE THAT... 2026 — ASTORIA &amp; UPTOWN BROADSHEET
+        </div>
+        <div>
+          RACHEL • JAMEY • CARMEN • ALEX
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- CHARACTER DOSSIER MODAL (Newspaper Clipping Box) -->
+  <div id="character-modal" class="hidden fixed inset-0 z-50 bg-ink/75 overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center" onclick="closeCharacterModal(event)">
+    <div class="bg-newsprint border-2 border-ink max-w-xl w-full max-h-[88vh] flex flex-col shadow-[8px_8px_0px_#111111] relative animate-editorial my-auto" onclick="event.stopPropagation()">
+      <!-- Sticky Top Close Bar (Always Visible) -->
+      <div class="flex items-center justify-between px-4 py-2.5 border-b-2 border-ink bg-newsprintDark shrink-0">
+        <span class="font-mono text-xs uppercase tracking-widest text-crimson font-bold">
+          CAST DOSSIER • ARCHIVE FILE
+        </span>
+        <button type="button" onclick="closeCharacterModal()" aria-label="Close character dossier" class="px-2.5 py-1 border-2 border-ink bg-newsprint font-mono text-xs font-bold uppercase tracking-wider hover:bg-ink hover:text-newsprint transition-colors cursor-pointer">
+          CLOSE ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Dossier Content -->
+      <div id="modal-scroll-body" class="overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+          <img id="modal-photo" src="" alt="Character portrait" class="w-20 h-20 sm:w-24 sm:h-24 object-cover object-top border-2 border-ink shrink-0 newsprint-photo" />
+          <div class="text-center sm:text-left">
+            <span id="modal-sign-age" class="font-mono text-xs uppercase tracking-widest text-crimson font-bold block mb-1">
+              SIGN • AGE
+            </span>
+            <h3 id="modal-name" class="notable-regular text-xl sm:text-2xl text-ink uppercase leading-none mb-1.5">
+              Name
+            </h3>
+            <p id="modal-role" class="font-mono text-xs text-muted uppercase tracking-wider font-bold">
+              Occupation &amp; School
+            </p>
+          </div>
+        </div>
+
+        <div class="border-t-2 border-ink pt-3.5 space-y-3">
+          <p id="modal-bio" class="font-body text-sm sm:text-base text-ink leading-relaxed">
+            Character description.
+          </p>
+          <div class="bg-newsprintDark border border-ink p-3">
+            <span class="font-mono text-xs uppercase tracking-widest text-crimson font-bold block mb-1">SIGNATURE QUOTE</span>
+            <p id="modal-vibe" class="font-serif italic text-sm text-ink font-bold">
+              Signature vibe quote.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE STORY ENGINE & DATA -->
+  <script>
+    // =========================================================================
+    // 1. CHARACTER DOSSIERS (Rachel, Jamey, Carmen, Alex)
+    // =========================================================================
+    const CHARACTERS = {
+      rachel: {
+        name: 'Rachel',
+        signAge: '25 • Libra • Trinidadian & Brazilian',
+        role: 'NYU Student • Director of Communications & Photographer',
+        colorClass: 'bg-amber-500',
+        photo: 'rachel.jpg',
+        vibe: '“Sunlight in human form until the club vibe is wack, then she’s already paid her tab and called the Uber.”',
+        bio: 'Straightforward, creative, charming, and pure sunlight, “social anxiety hates to see her coming”  Fierce, sweet, unwavering, passionate, and no-nonsense, Rachel is chaotic, kind, bubbly, and always makes you laugh. As a true Libra, she is peaceful, fair, and hates being alone, constantly chasing balance, symmetry, and justice in both her relationships and the group chat. She seeks partners who can mirror her energy and will do nearly anything to keep the peace and avoid unnecessary conflict which is why she shows up to the club on time, pays her exact share immediately, refuses to be drunker than the birthday girl, and slips out gracefully the second the vibe turns messy. At her core, she knows her own inner balance is what matters most.',
+        resultSubtitle: '25 • LIBRA • TRINIDADIAN & BRAZILIAN • NYU STUDENT & PHOTOGRAPHER',
+        columnTitle: '“And I couldn’t help but wonder… why do we apologize for knowing when to leave?”',
+        pullQuote: '“Grab a mandarin latte at Verse, pay your exact tab at Deluxx Fluxx, and never be drunker than the birthday girl.”',
+        columnParagraphs: [
+          'By 3:15 AM on Jamey’s couch in Astoria, with Carrie Bradshaw spiraling on the TV screen over a man who couldn’t even text back, it became painfully obvious why you survived Saturday unscathed: you bring the sunlight, never the mess.',
+          'From a morning mandarin latte at Verse in Astoria and an art museum afternoon to meeting the girls at Jamey’s apartment before SLATE NYC and Deluxx Fluxx, you treat your social life like a well-lit shoot—punctual, generous, funny, and razor-sharp about when the vibe has expired.',
+          'You don’t need fake drama to feel alive. You’re the friend who requests that Tyla is played at the club, settles the bill before the check hits the table, and still wakes up with a crazy camera rolls and zero regrets.'
+        ]
+      },
+      jamey: {
+        name: 'Jamey',
+        signAge: '27 • Sagittarius • Black, Mexican & Salvadorian',
+        role: 'Union Rep • Former Chief of Staff • President of Latino Dems',
+        colorClass: 'bg-crimson',
+        photo: 'jamey.jpg',
+        vibe: '“Unapologetically herself she buys a round for the table and treats a dance-floor makeout like a handshake.”',
+        bio: 'Playful and the ultimate life-of-the-party, Jamey is an idealistic, driven, flirty girl-next-door who studied public policy, served as a chief of staff, works as a union rep, and leads as president of Latino Dems. Ruled by curious, energetic Sagittarius energy, Jamey is a natural extrovert—always optimistic, full of enthusiasm, and ready for whatever comes next. While she is constantly preoccupied with big ideas and mental work, once grounded she turns her visions into concrete political and social action. Unapologetically herself, popular, and silly, she matches the energy of every room she walks into, buys a round for the table, treats a dance-floor makeout like a handshake, and always hosts the sleepover.',
+        resultSubtitle: '27 • SAGITTARIUS • BLACK, MEXICAN & SALVADORIAN • UNION REP & LATINO DEMS PRESIDENT',
+        columnTitle: '“And I couldn’t help but wonder… isn’t making out just a slightly warmer handshake?”',
+        pullQuote: '“Your friends are your real coalition and anyone who suggests splitting a first-date bill doesn’t get a second term.”',
+        columnParagraphs: [
+          'Every Saturday in Queens ends on your couch because you are the gravitational center of the group, a girl who can knock out meetings and work all afternoon, and still host everyone before SLATE NYC and Deluxx Fluxx without breaking a sweat.',
+          'You have zero tolerance for low-effort dating logistics or people too scared of looking “cringe” to actually flirt. To you, loyalty to your friends outranks every situationship, and a good night out is meant to become a story worth retelling over dinner.',
+          'As Raye’s “Where The Hell Is My Husband” echoes in your memory and Sex and the City plays in the background in Astoria, one truth stands tall: you are unapologetically yourself, fiercely independent, and the reason everyone actually shows up.'
+        ]
+      },
+      carmen: {
+        name: 'Carmen',
+        signAge: '26 • Aries • Black & Puerto Rican',
+        role: 'History Major • Women’s Basketball Devotee • Realist',
+        colorClass: 'bg-ink',
+        photo: 'carmen.jpg',
+        vibe: '“Initial resting bitch face, elite women’s basketball taste, and the guardian angel who gets everyone home with water.”',
+        bio: 'Direct, chill, down for any adventure, blunt, funny, quiet, and effortlessly fun: Carmen is unapologetically a realist with sky-high standards (and a healthy disdain for men). As the first sign of the zodiac, Aries chases speed, competition, and action. Whether she’s cheering for women’s basketball or getting drunk and dancing until last call, Carmen is always the first to jump into the fray and the fiercest protector of her loved ones, making sure the birthday girl is hyped, everyone has water, and every friend gets home safe.',
+        resultSubtitle: '26 • ARIES • BLACK & PUERTO RICAN • HISTORY MAJOR & WOMEN’S BASKETBALL DEVOTEE',
+        columnTitle: '“And I couldn’t help but wonder… why do people still expect high standards from low-effort men?”',
+        pullQuote: '“Eat your chopped cheese, cheer for NYC Liberty in Brooklyn, and never lower your standards for a walk in the park.”',
+        columnParagraphs: [
+          'Strangers might get intimidated by your resting bitch face at the Deluxx Fluxx door, but the girls on Jamey’s couch know the truth: you are sweet and fierce.',
+          'After starting your Saturday scrolling Twitter with a deli chopped cheese and catching two back-to-back women’s basketball games in Brooklyn for the NYC Liberty, you still show up to Jamey’s apartment ready to dance until last call—preferably to Tinashe’s “Nobody Wants to Dance Anymore.”',
+          'Underneath that blunt Aries honesty is the friend who hands out water bottles at 2:00 AM, grabs Champion Pizza on the way back to Astoria, and refuses to let anyone take a sketchy cab home alone.'
+        ]
+      },
+      alex: {
+        name: 'Alex',
+        signAge: '24  • Cancer • Jamaican',
+        role: 'Biology Student • Marine Life Conservationist • Thrift Curator',
+        colorClass: 'bg-emerald-700',
+        photo: 'alex.jpg',
+        vibe: '“Impeccably thrifted, effortlessly calm, and quietly dissecting the weird aura in the corner for the group chat.”',
+        bio: 'Alex is a total star: soft, introverted, calm, and level-headed, yet razor-sharp when observing human behavior. Like a classic Cancer, Alex is deeply intuitive, sentimental, and one of the hardest signs to truly crack at first glance, yet fiercely loyal and deeply attached to the chosen family she keeps close. Caring deeply about home, comfort, and emotional nuance, she keeps her space spotless, spends 45 minutes curating a thrifted outfit, and naturally empathizes with everyone’s pain. She’s easy to talk to and the sweetest friend you have.',
+        resultSubtitle: '24  • CANCER • JAMAICAN • BIOLOGY STUDENT & MARINE LIFE CONSERVATIONIST',
+        columnTitle: '“And I couldn’t help but wonder… are we living our Saturdays or archiving them for the group chat?”',
+        pullQuote: '“Tidy your room, sip your homemade matcha, take 45 minutes on the fit, and spot the weird aura immediately.”',
+        columnParagraphs: [
+          'Sitting cross-legged on Jamey’s couch in Astoria with your makeup neatly wiped off and your thrifted jacket folded over the armrest, you already have the entire night mentally cataloged like a field biologist.',
+          'You started your Saturday in total peace…tidying your room, making a balanced breakfast with a homemade matcha latte, journaling, studying, and getting lost in a creative project—before heading over to Jamey’s apartment to get ready for SLATE NYC and Deluxx Fluxx.',
+          'Even if your soul quietly craves Fleetwood Mac’s “Landslide” amid the club strobe lights, your calm Cancer intuition catches every micro-expression—proving that being soft and introverted doesn’t mean missing a single detail; it just means your commentary hits harder.'
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. BRANCHING STORYLINE ENGINE (10 Scenes • Varied Answer Order)
+    // =========================================================================
+    const STORY_SCENES = [
+      // -----------------------------------------------------------------------
+      // SCENE 01: FRIDAY NIGHT RECAP (Order: Alex, Rachel, Carmen, Jamey)
+      // -----------------------------------------------------------------------
+      {
+        id: 'friday_night_recap',
+        timestamp: '01 / 11 • 9:30 AM',
+        location: 'ASTORIA, QUEENS • SATURDAY WAKE-UP',
+        title: 'The Morning After: How Did Friday Night Go?',
+        prose: [
+          'Saturday morning begins in New York City and you’re excited for the day ahead. Sunlight filters through your blinds while your phone buzzes with recaps from last night’s activities.',
+          'Before you even get out of bed to start your Saturday, rewind the tape—how did your Friday night go?'
+        ],
+        question: 'You wake up Saturday and reminisce about last night’s activities—how did you spend Friday night?',
+        choices: [
+          {
+            label: 'A. You stayed home, lit a candle, and relaxed watching your favorite rom-com.',
+            archetype: 'alex',
+            commentary: 'Soft, cozy, and fully recharged—no hangover, zero social battery drain, and pure peace.'
+          },
+          {
+            label: 'B. You hosted a game night at your house with friends, drinks, and great music.',
+            archetype: 'rachel',
+            commentary: 'Pure sunlight and effortless hosting—everyone left laughing and your playlist is still in their heads.'
+          },
+          {
+            label: 'C. Wine night with your family—you went home after work, drank red wine with your mom, and talked to your sister until the early morning.',
+            archetype: 'carmen',
+            commentary: 'Unmatched family loyalty, deep sister talks over red wine, and sleeping in without a single regret.'
+          },
+          {
+            label: 'D. Casual dinner with friends that turned into bar hopping and late pizza.',
+            archetype: 'jamey',
+            commentary: 'Classic Jamey: one casual dinner effortlessly snowballing into a multi-borough adventure and late-night slices.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 02: SATURDAY MORNING & DAYTIME PATH (Order: Alex, Rachel, Carmen, Jamey)
+      // -----------------------------------------------------------------------
+      {
+        id: 'saturday_daytime_path',
+        timestamp: '02 / 11 • 10:30 AM',
+        location: 'ASTORIA, QUEENS • SATURDAY MORNING',
+        title: 'Choosing Your Saturday Morning & Daytime Path',
+        prose: [
+          'Tonight everyone is meeting at Jamey’s apartment in Astoria before heading to a birthday party at SLATE NYC and dancing at Deluxx Fluxx.',
+          'You have the whole morning and afternoon ahead of you—how are you spending your Saturday before meeting the girls?'
+        ],
+        question: 'How are you spending your Saturday morning and afternoon before meeting the girls?',
+        choices: [
+          {
+            label: 'A. You’re tidying your room, making a balanced breakfast with a homemade matcha latte, journaling, studying, and getting lost in a creative project.',
+            archetype: 'alex',
+            branchKey: 'alex',
+            branchBadge: 'ALEX’S PATH • HOMEMADE MATCHA & CREATIVE FLOW',
+            commentary: 'Path locked: Spotless room, balanced breakfast with homemade matcha, journaling, studying, and deep focus on a creative project.'
+          },
+          {
+            label: 'B. You’re heading to Verse in Astoria for a mandarin latte before meeting your Friends With Benefits at the art museum.',
+            archetype: 'rachel',
+            branchKey: 'rachel',
+            branchBadge: 'RACHEL’S PATH • VERSE MANDARIN LATTE & MUSEUM',
+            commentary: 'Path locked: Mandarin latte at Verse in Astoria, followed by an afternoon wandering the galleries with your Friends With Benefits.'
+          },
+          {
+            label: 'C. You’re scrolling Twitter on your couch with a deli chopped cheese before heading to two NYC Liberty women’s basketball games in Brooklyn.',
+            archetype: 'carmen',
+            branchKey: 'carmen',
+            branchBadge: 'CARMEN’S PATH • CHOPPED CHEESE & BROOKLYN WBB',
+            commentary: 'Path locked: Morning Twitter scroll with a chopped cheese, followed by a double-header of NYC Liberty women’s basketball in Brooklyn.'
+          },
+          {
+            label: 'D. You’re up early, grabbing a hot vanilla latte at Coffee Lab in Astoria, and diving into a packed day of Latino Dems meetings and coalition work.',
+            archetype: 'jamey',
+            branchKey: 'jamey',
+            branchBadge: 'JAMEY’S PATH • COFFEE LAB & LATINO DEMS',
+            commentary: 'Path locked: Hot vanilla latte from Coffee Lab in Astoria, back-to-back Latino Dems meetings, and supporting a friend’s coalition before tonight.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 02: BRANCHING AFTERNOON STORYLINE (Order: Jamey, Alex, Rachel, Carmen)
+      // -----------------------------------------------------------------------
+      {
+        id: 'afternoon_adventure',
+        timestamp: '03 / 11 • 1:30 PM',
+        branches: {
+          rachel: {
+            location: 'VERSE ASTORIA → THE MET MUSEUM',
+            title: 'Mandarin Lattes & The Art Museum Situationship',
+            prose: [
+              'After picking up your iced mandarin latte at Verse in Astoria, you take the train into Manhattan to meet your "Friends With Benefits" at the art museum. You spend two hours wandering past marble sculptures and impressionist paintings, laughing over shared headphones—and right afterward, you go back to his place and hook up.',
+              'Sitting on the edge of his bed checking the time before you need to head back to Queens, you text the group chat about your afternoon. Immediately, everyone starts debating what just happened.'
+            ],
+            question: 'You and your "Friends With Benefits" go to an art museum together and hook up afterward. Was that a date?',
+            choices: [
+              {
+                label: 'A. Only if one person paid for the tickets. Otherwise, it’s just two people hanging out who happened to sleep together. Labels require actual communication.',
+                archetype: 'jamey',
+                commentary: 'Policy-level clarity right after leaving the galleries.'
+              },
+              {
+                label: 'B. It’s murky water. Technically a date, emotionally a situationship, and I will definitely be overthinking what it means on the N train back to Astoria.',
+                archetype: 'alex',
+                commentary: 'You’re already composing a three-paragraph analysis for the group chat on the ride back to Queens.'
+              },
+              {
+                label: 'C. Who cares what it’s called? If the sex was good, the mandarin latte hit, and the art was inspiring, don’t ruin a great dynamic by over-defining it.',
+                archetype: 'rachel',
+                commentary: 'Peak Rachel energy: keep it drama-free, sun-soaked, and effortless.'
+              },
+              {
+                label: 'D. Yes, 100%. Going to a museum together is inherently romantic, and pretending it’s "casual" is just avoiding real intimacy.',
+                archetype: 'carmen',
+                commentary: 'Even on Rachel’s museum path, you keep Carmen’s realism: calling a whole museum afternoon “casual” is pure delusion.'
+              }
+            ]
+          },
+          carmen: {
+            location: 'BARCLAYS CENTER, BROOKLYN • NYC LIBERTY DOUBLE-HEADER',
+            title: 'Courtside Energy & The Museum Date Debate',
+            prose: [
+              'After scrolling Twitter on your couch over a deli chopped cheese this morning, you hopped on the train to Brooklyn for two back-to-back women’s basketball games watching the NYC Liberty dominate the court.',
+              'At halftime between games, the group chat blows up: one of your friends confesses she just went to an art museum with her "Friends With Benefits" and hooked up with him right after. Between buzzer-beaters, you weigh in.'
+            ],
+            question: 'From your seat at the NYC Liberty game in Brooklyn: if someone goes to an art museum with their "Friends With Benefits" and hooks up afterward, was that a date?',
+            choices: [
+              {
+                label: 'A. Only if one person paid for the tickets. Otherwise, it’s just two people hanging out who happened to sleep together.',
+                archetype: 'jamey',
+                commentary: 'Clean, logical rules—even mid-game in Brooklyn.'
+              },
+              {
+                label: 'B. It’s murky water. Technically a date, emotionally a situationship, and somebody is going to overthink it tonight.',
+                archetype: 'alex',
+                commentary: 'You spot the emotional subtext immediately while waiting for the second tip-off.'
+              },
+              {
+                label: 'C. Who cares what it’s called? If the vibe was great and nobody got hurt, let them enjoy their Saturday.',
+                archetype: 'rachel',
+                commentary: 'Breezy, drama-free, and focused on the fourth quarter.'
+              },
+              {
+                label: 'D. Yes, 100%. Going to a museum together is inherently romantic, and pretending it’s "casual" is just avoiding real intimacy.',
+                archetype: 'carmen',
+                commentary: 'Pure Carmen: you call it straight from the stands without blinking.'
+              }
+            ]
+          },
+          jamey: {
+            location: 'COFFEE LAB ASTORIA → LATINO DEMS STRATEGY SESSION',
+            title: 'Hot Vanilla Lattes, Coalition Building & Situationship Policy',
+            prose: [
+              'With a hot vanilla latte from Coffee Lab in hand, you power through a packed Saturday of Latino Dems meetings—reviewing voter outreach, organizing volunteer shifts, and rallying support for a friend’s local coalition.',
+              'During a ten-minute breather between meetings, a fellow organizer asks for your ruling on a classic 2026 dilemma: going to an art museum with a "Friends With Benefits" and hooking up afterward.'
+            ],
+            question: 'Taking a quick break from Latino Dems organizing: going to an art museum with a "Friends With Benefits" and hooking up afterward—was that a date?',
+            choices: [
+              {
+                label: 'A. Only if one person paid for the tickets. Otherwise, it’s just two people hanging out who happened to sleep together. Labels require actual communication.',
+                archetype: 'jamey',
+                commentary: 'Classic Jamey: you break down the exact terms like a seasoned chief of staff.'
+              },
+              {
+                label: 'B. It’s murky water. Technically a date, emotionally a situationship, and someone is definitely writing a mental essay about it.',
+                archetype: 'alex',
+                commentary: 'You read between every line of the unspoken contract.'
+              },
+              {
+                label: 'C. Who cares what it’s called? If the chemistry is there and the afternoon was fun, don’t over-legislate a good time.',
+                archetype: 'rachel',
+                commentary: 'Lighthearted, balanced, and zero unnecessary stress.'
+              },
+              {
+                label: 'D. Yes, 100%. Going to a museum together is inherently romantic, and pretending it’s "casual" is just avoiding real intimacy.',
+                archetype: 'carmen',
+                commentary: 'Direct and uncompromising—no loopholes in your ruling.'
+              }
+            ]
+          },
+          alex: {
+            location: 'YOUR ROOM • HOMEMADE MATCHA & CREATIVE PROJECT',
+            title: 'Sunlit Desk, Matcha & Unpacking Modern Romance',
+            prose: [
+              'Your room is spotless, a fresh homemade matcha latte sits beside your journal, and you’ve spent the morning studying before falling deep into a creative project that makes time disappear.',
+              'When you finally pause to check your phone, the group chat is spiraling over whether going to an art museum with a "Friends With Benefits" and hooking up afterward officially counts as a date.'
+            ],
+            question: 'Looking up from your journal and creative project: going to an art museum with a "Friends With Benefits" and hooking up afterward—was that a date?',
+            choices: [
+              {
+                label: 'A. Only if one person paid for the tickets. Otherwise, it’s just two people hanging out who happened to sleep together.',
+                archetype: 'jamey',
+                commentary: 'Practical and grounded—communication over assumptions.'
+              },
+              {
+                label: 'B. It’s murky water. Technically a date, emotionally a situationship, and I will definitely be overthinking what it means on the walk to Jamey’s later.',
+                archetype: 'alex',
+                commentary: 'Peak Alex: intuitive, nuanced, and already dissecting the emotional subtext.'
+              },
+              {
+                label: 'C. Who cares what it’s called? If the art was inspiring and the energy was sweet, just enjoy the moment.',
+                archetype: 'rachel',
+                commentary: 'Warm, peaceful, and unbothered by labels.'
+              },
+              {
+                label: 'D. Yes, 100%. Going to a museum together is inherently romantic, and pretending it’s "casual" is just avoiding real intimacy.',
+                archetype: 'carmen',
+                commentary: 'Clear-eyed realism—no room for romantic self-deception.'
+              }
+            ]
+          }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 03: LATE AFTERNOON STORYLINE (Order: Carmen, Jamey, Alex, Rachel)
+      // -----------------------------------------------------------------------
+      {
+        id: 'first_date_logistics',
+        timestamp: '04 / 11 • 4:15 PM',
+        branches: {
+          rachel: {
+            location: 'SOHO → N TRAIN BACK TO ASTORIA',
+            title: 'The Bill-Splitting & Park-Walk Text',
+            prose: [
+              'Leaving the museum in the crisp afternoon air, you check your DMs while heading toward the subway back to Astoria to meet the girls at Jamey’s house.',
+              'A guy you matched with last week just messaged asking if you want to "grab a walk in the park" or split dinner for a first date next week.'
+            ],
+            question: 'First date logistics: Someone suggests "a walk in the park" or splitting the bill on dinner. Your reaction?',
+            choices: [
+              {
+                label: 'A. If I’m paying for myself, I’m ordering the most expensive thing on the menu and leaving whenever I want.',
+                archetype: 'carmen',
+                commentary: 'Standards undefeated: treat yourself like royalty and exit on your own schedule.'
+              },
+              {
+                label: 'B. Absolutely not to splitting. Whoever planned the date should pay, and a walk in the park feels low-effort unless we’re busy professionals squeezing it in.',
+                archetype: 'jamey',
+                commentary: 'Zero tolerance for low-effort dating logistics.'
+              },
+              {
+                label: 'C. Depends. A walk in the park is a sweet low-pressure date, but if they asked me to dinner and want to split the bill, it tells me they’re not likely to be very generous.',
+                archetype: 'alex',
+                commentary: 'Sharp, observant, and straight to the emotional truth.'
+              },
+              {
+                label: 'D. A walk in the park is sweet if there’s genuine effort, though I still appreciate traditional romance and someone who plans a real evening.',
+                archetype: 'rachel',
+                commentary: 'Rachel keeps the optimism alive—effort counts, even in a city allergic to planning.'
+              }
+            ]
+          },
+          carmen: {
+            location: 'FLATBUSH AVE, BROOKLYN → QUEENS-BOUND TRAIN',
+            title: 'Post-Game Walk & First-Date Standards',
+            prose: [
+              'After watching two incredible women’s basketball games in Brooklyn, you’re walking out of the arena hyped up and heading toward Astoria to meet the girls at Jamey’s house.',
+              'On the ride up, a guy slides into your messages suggesting "a walk in the park" or splitting the bill on dinner for a first date.'
+            ],
+            question: 'Riding back from Brooklyn: Someone suggests "a walk in the park" or splitting the bill on dinner. Your reaction?',
+            choices: [
+              {
+                label: 'A. If I’m paying for myself, I’m ordering the most expensive thing on the menu and leaving whenever I want.',
+                archetype: 'carmen',
+                commentary: 'Classic Carmen: high standards, zero patience for low-effort men.'
+              },
+              {
+                label: 'B. Absolutely not to splitting. Whoever planned the date should pay, and a walk in the park feels low-effort.',
+                archetype: 'jamey',
+                commentary: 'Clear standards: whoever initiates plans and hosts.'
+              },
+              {
+                label: 'C. Depends. A walk in the park is sweet and low pressure, but splitting dinner when they asked me out signals a lack of generosity.',
+                archetype: 'alex',
+                commentary: 'You clock the generosity gap immediately.'
+              },
+              {
+                label: 'D. A walk in the park is sweet if there’s genuine effort, though I still appreciate traditional romance and someone who plans a real evening.',
+                archetype: 'rachel',
+                commentary: 'Open-hearted and fair, as long as the intention is genuine.'
+              }
+            ]
+          },
+          jamey: {
+            location: 'ASTORIA COFFEE SHOP → COALITION RALLY',
+            title: 'Coffee With A Constituent & First-Date Policy',
+            prose: [
+              'You wrap up your afternoon meeting someone for coffee in Astoria and showing up to support a friend’s coalition—shaking hands, making introductions, and locking in next month’s action plan before heading home to host the girls.',
+              'While walking back to your apartment, you glance at a DM from someone asking if you want to "grab a walk in the park" or split dinner on a first date.'
+            ],
+            question: 'After a full day of coffee meetings and coalition work: Someone suggests "a walk in the park" or splitting dinner. Your reaction?',
+            choices: [
+              {
+                label: 'A. If I’m paying for myself, I’m ordering the most expensive thing on the menu and leaving whenever I want.',
+                archetype: 'carmen',
+                commentary: 'Bold, direct, and completely on your own terms.'
+              },
+              {
+                label: 'B. Absolutely not to splitting. Whoever planned the date should pay, and a walk in the park feels low-effort unless we’re already busy professionals squeezing it in.',
+                archetype: 'jamey',
+                commentary: 'Jamey lays down the law: if you run a union and a borough coalition, you don’t do low-effort park laps.'
+              },
+              {
+                label: 'C. Depends. A park walk is low pressure, but splitting dinner after asking me out tells me they’re not likely to be very generous.',
+                archetype: 'alex',
+                commentary: 'Insightful and perceptive about what effort really signals.'
+              },
+              {
+                label: 'D. A walk in the park is sweet if there’s genuine effort, though I still appreciate traditional romance.',
+                archetype: 'rachel',
+                commentary: 'Gracious and balanced, even on a tight schedule.'
+              }
+            ]
+          },
+          alex: {
+            location: 'ASTORIA SIDEWALKS → HEADING TO JAMEY’S',
+            title: 'Creative Wrap-Up & The Generosity Question',
+            prose: [
+              'You save your creative project, pack your overnight bag for Jamey’s apartment, and step out into the late afternoon Astoria breeze.',
+              'Before knocking on Jamey’s door, you check a message from someone asking if you’d like to "grab a walk in the park" or split the bill on dinner for a first date.'
+            ],
+            question: 'On your way to Jamey’s house: Someone suggests "a walk in the park" or splitting the bill on dinner. Your reaction?',
+            choices: [
+              {
+                label: 'A. If I’m paying for myself, I’m ordering the most expensive thing on the menu and leaving whenever I want.',
+                archetype: 'carmen',
+                commentary: 'Unapologetic standards from start to finish.'
+              },
+              {
+                label: 'B. Absolutely not to splitting. Whoever planned the date should pay, and a walk in the park feels low-effort.',
+                archetype: 'jamey',
+                commentary: 'Firm boundaries and clear expectations.'
+              },
+              {
+                label: 'C. Depends. If it’s a walk in the park, I think it’s a sweet low-pressure date. If we split the bill, but they’re the one that asked me on a date, it tells me that they’re not likely to be very generous.',
+                archetype: 'alex',
+                commentary: 'Peak Alex: nuanced, thoughtful, and spot-on about generosity.'
+              },
+              {
+                label: 'D. A walk in the park is sweet if there’s genuine effort, though I still appreciate traditional romance and someone who plans a real evening.',
+                archetype: 'rachel',
+                commentary: 'Warm and optimistic—looking for sincere effort.'
+              }
+            ]
+          }
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 04: CONVERGENCE AT JAMEY'S HOUSE IN ASTORIA (Order: Rachel, Alex, Jamey, Carmen)
+      // -----------------------------------------------------------------------
+      {
+        id: 'friend_crush_dm',
+        timestamp: '05 / 11 • 6:45 PM',
+        location: 'JAMEY’S APARTMENT • ASTORIA, QUEENS',
+        title: 'All Four Girls Reunite & A Wild DM Appears',
+        prose: [
+          'All four of you finally reunite at Jamey’s apartment in Astoria to get ready together for tonight’s birthday party at SLATE NYC. Playlists are blasting, heels and thrifted jackets are spread across the living room, and makeup brushes are flying.',
+          'Suddenly, someone gasps at her lock screen: the exact person one of your close friends had a crush on six months ago just slid up on her selfie with a fire emoji.'
+        ],
+        question: 'A friend had a massive crush on someone six months ago, and now that person is sliding up on your selfie with the fire emoji. What do you do?',
+        choices: [
+          {
+            label: 'A. Ask my friend directly if they actually care anymore. If they’ve moved on, fair game; if not, I’ll pass.',
+            archetype: 'rachel',
+            commentary: 'Direct, transparent communications—just like a seasoned comms director.'
+          },
+          {
+            label: 'B. As long as we’re still friends, that person is always off-limits.',
+            archetype: 'alex',
+            commentary: 'Alex says no out loud, then conducts a full forensic investigation via screenshots.'
+          },
+          {
+            label: 'C. Ehhhh I wouldn’t touch it. Off-limits. Forever. Friend loyalty comes before everything, no exceptions.',
+            archetype: 'jamey',
+            commentary: 'Jamey’s solidarity code is ironclad: you never cross picket lines or friend-group crushes.'
+          },
+          {
+            label: 'D. No—you don’t do that. It ruins the friend group dynamic and creates unnecessary drama for future hangouts.',
+            archetype: 'carmen',
+            commentary: 'Carmen shuts it down in two seconds flat—zero patience for messy group-chat fallout.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 05: PICK YOUR GOING-OUT OUTFIT (Visual Image Grid!)
+      // Order: Jamey (jameyFit.jpg), Carmen (carmenFit.jpg), Alex (alexFit.jpg), Rachel (rachelFit.jpg)
+      // -----------------------------------------------------------------------
+      {
+        id: 'choose_going_out_fit',
+        timestamp: '06 / 11 • 8:30 PM',
+        location: 'JAMEY’S BEDROOM MIRROR • ASTORIA, QUEENS',
+        title: 'Final Mirror Check: Pick Your Going-Out Fit',
+        layout: 'outfit-grid',
+        prose: [
+          'The group-chat DM crisis is officially settled, pre-game drinks are poured, and four distinct going-out looks are laid out across Jamey’s bed before you call the Uber into Manhattan for SLATE NYC and Deluxx Fluxx.',
+          'Step up to the full-length mirror and lock in your outfit for the night.'
+        ],
+        question: 'Which going-out look are you wearing to SLATE NYC and Deluxx Fluxx tonight?',
+        choices: [
+          {
+            label: 'A. Look 01',
+            image: 'jameyFit.jpg',
+            imageAlt: 'Going out outfit 01',
+            archetype: 'jamey',
+            commentary: 'Bold, main-character energy—built for buying rounds at SLATE NYC and owning the dance floor at Deluxx Fluxx.'
+          },
+          {
+            label: 'B. Look 02',
+            image: 'carmenFit.jpg',
+            imageAlt: 'Going out outfit 02',
+            archetype: 'carmen',
+            commentary: 'Effortless, sharp, and ready to dance until last call without breaking a sweat.'
+          },
+          {
+            label: 'C. Look 03',
+            image: 'alexFit.jpg',
+            imageAlt: 'Going out outfit 03',
+            archetype: 'alex',
+            commentary: '45 minutes of meticulous curation paid off—effortlessly iconic and ready for the group-chat photo dump.'
+          },
+          {
+            label: 'D. Look 04',
+            image: 'rachelFit.jpg',
+            imageAlt: 'Going out outfit 04',
+            archetype: 'rachel',
+            commentary: 'Camera-ready sunlight—made for candid flash photos and a spotless evening.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 06: BIRTHDAY PARTY AT SLATE NYC → DELUXX FLUXX ARRIVAL
+      // Order: Carmen, Rachel, Jamey, Alex
+      // -----------------------------------------------------------------------
+      {
+        id: 'slate_to_deluxx_club',
+        timestamp: '07 / 11 • 11:30 PM',
+        location: 'SLATE NYC → DELUXX FLUXX, MANHATTAN',
+        title: 'Birthday Toasts At SLATE & Velvet Ropes At Deluxx Fluxx',
+        prose: [
+          'Your fits pass the Astoria mirror check with flying colors. You head into Manhattan and kick off the birthday celebration at SLATE NYC—ping-pong tables, birthday shots, and photos under the neon signs—before moving the party over to Deluxx Fluxx to dance the rest of the night away.',
+          'Inside Deluxx Fluxx, bass rattles your ribs and the birthday girl is already three tequila sodas deep near the DJ booth. Within ten minutes, the night splits into four distinct frequencies across the room.'
+        ],
+        question: 'Moving from the birthday party at SLATE NYC onto the packed dance floor at Deluxx Fluxx—what is your exact move?',
+        choices: [
+          {
+            label: 'A. Over-compliment the birthday person, make sure everyone has water, and keep track of the group so everyone gets home safe—even if the venue gets chaotic. I make them drink water and promise we’ll grab a slice or halal food later.',
+            archetype: 'carmen',
+            commentary: 'Classic Carmen: resting bitch face to the bouncer, pure guardian angel to the birthday girl.'
+          },
+          {
+            label: 'B. Show up on time, pay my exact share immediately, refuse to be drunker than the birthday person, and leave the second the vibe turns cheap or messy.',
+            archetype: 'rachel',
+            commentary: 'Rachel executes her signature move: punctual, spotless tab, graceful Irish exit.'
+          },
+          {
+            label: 'C. Match the energy, buy a round of drinks, make out with someone on the dance floor because "making out is no more friendly than a handshake," and turn it into a story.',
+            archetype: 'jamey',
+            commentary: 'Jamey turns the Deluxx Fluxx dance floor into a headline and tomorrow’s funniest story.'
+          },
+          {
+            label: 'D. Arrive looking effortlessly iconic in the outfit I spent 45 minutes perfecting—and if anyone gets messy, swallow my anger and send them packing the next morning.',
+            archetype: 'alex',
+            commentary: 'Alex arrives looking effortlessly iconic and immediately clocks the weird aura by the bar.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 07: DELUXX FLUXX DJ BOOTH SONG REQUEST
+      // Order: Alex, Jamey, Rachel, Carmen
+      // -----------------------------------------------------------------------
+      {
+        id: 'dj_booth_request',
+        timestamp: '08 / 11 • 12:45 AM',
+        location: 'DELUXX FLUXX • RIGHT NEXT TO THE DJ BOOTH',
+        title: '12:45 AM At The DJ Booth: One Song To Save The Floor',
+        prose: [
+          'Midnight hits at Deluxx Fluxx and the dance floor is packed shoulder-to-shoulder. The four of you make your way right up to the edge of the DJ booth just as the DJ leans over, pointing at your group to pick the next track.',
+          'You have five seconds to type a song title into your Notes app and hold your phone up to the booth.'
+        ],
+        question: 'The DJ at Deluxx Fluxx lets you pick the next song for the whole club—which track are you requesting?',
+        choices: [
+          {
+            label: 'A. "Landslide" — Fleetwood Mac',
+            archetype: 'alex',
+            commentary: 'Alex’s pick: a cinematic, nostalgic plot twist in the middle of a sweaty Manhattan club.'
+          },
+          {
+            label: 'B. "Where The Hell Is My Husband" — RAYE',
+            archetype: 'jamey',
+            commentary: 'Jamey’s pick: theatrical, loud, and dramatic enough to unite every single girl in the club.'
+          },
+          {
+            label: 'C. "Push 2 Start" — Tyla',
+            archetype: 'rachel',
+            commentary: 'Rachel’s pick: effortless rhythm, pure sunshine, and the entire floor immediately starts moving.'
+          },
+          {
+            label: 'D. "Nobody Wants to Dance Anymore" — Tinashe',
+            archetype: 'carmen',
+            commentary: 'Carmen’s pick: sleek, unapologetic energy for people who actually came to dance until last call.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 08: 1:30 AM OUTSIDE DELUXX FLUXX (Order: Rachel, Carmen, Alex, Jamey)
+      // -----------------------------------------------------------------------
+      {
+        id: 'hot_take_one',
+        timestamp: '09 / 11 • 1:30 AM',
+        location: 'OUTSIDE DELUXX FLUXX • SIDEWALK DISCOURSE',
+        title: 'The 1:30 AM Late-Night Confessional',
+        prose: [
+          'Stepping outside onto the crowded Manhattan sidewalk for fresh air after your song plays inside, the conversation escalates from dance-floor flirting into your most unfiltered 2026 dating and friendship philosophy.'
+        ],
+        question: 'Outside Deluxx Fluxx at 1:30 AM—what is your most controversial 2026 dating/friendship hot take?',
+        choices: [
+          {
+            label: 'A. Kissing the homies isn’t cheating, phones in the bedroom are kinky and risky, and life is too short for bad sex with a great personality.',
+            archetype: 'rachel',
+            commentary: 'Rachel’s bubbly delivery makes even the wildest sidewalk take sound completely reasonable.'
+          },
+          {
+            label: 'B. I feel like a lot of people my age aren’t really looking for love or a relationship. So many people only care about participating in hookup culture.',
+            archetype: 'carmen',
+            commentary: 'Carmen delivers the sharpest truth of the night without blinking.'
+          },
+          {
+            label: 'C. Fear of vulnerability, the need for instant gratification, dehumanization of each other (unrealistic expectations of inevitable human flaws), and emotional dishonesty.',
+            archetype: 'alex',
+            commentary: 'Alex drops peak 2026 cultural theory right outside the velvet rope.'
+          },
+          {
+            label: 'D. People be on their own damn phones! Too many options on apps.',
+            archetype: 'jamey',
+            commentary: 'Jamey calls out the entire generation: put the phone down and actually talk to people.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 09: HEADING BACK TO ASTORIA — HALAL FOOD & CHAMPION PIZZA
+      // Order: Carmen, Alex, Jamey, Rachel
+      // -----------------------------------------------------------------------
+      {
+        id: 'hot_take_two_cravings',
+        timestamp: '10 / 11 • 2:45 AM',
+        location: 'ASTORIA, QUEENS • HALAL CART & CHAMPION PIZZA',
+        title: 'Back In Astoria: Halal Carts, Champion Pizza & One More Rule',
+        prose: [
+          'It’s 2:45 AM. You’ve left Deluxx Fluxx, crossed back over into Astoria, and stopped right under the glowing lights of the halal cart and Champion Pizza before walking the final blocks to Jamey’s apartment.',
+          'While waiting on chicken-over-rice and fresh slices, you lock in one last rule about prioritizing friends vs. casual hookups.'
+        ],
+        question: 'Waiting on halal food and Champion Pizza back in Astoria—which controversial 2026 rule do you stand by?',
+        choices: [
+          {
+            label: 'A. Never trust a man who won’t wait in the late-night food line for you at 3:00 AM and bring it back to you—standards don’t take the night off.',
+            archetype: 'carmen',
+            commentary: 'Carmen enforces the 3:00 AM food-line standard with zero exceptions.'
+          },
+          {
+            label: 'B. Most people struggle to maintain long-term relationships (friendship or platonic) because they lack boundaries, self-love, and self-trust.',
+            archetype: 'alex',
+            commentary: 'Alex knows the real romance of New York happens over 3:00 AM takeout with your best friends.'
+          },
+          {
+            label: 'C. Your friends should be the priority over a partner for the first 1–2 years—especially when we’re grabbing halal food in Astoria.',
+            archetype: 'jamey',
+            commentary: 'Jamey puts the sisterhood above every romantic newcomer, every single time.'
+          },
+          {
+            label: 'D. Casual sex is completely possible if you just ignore the feelings—now pass the Champion Pizza slice.',
+            archetype: 'rachel',
+            commentary: 'Rachel keeps it breezy, pragmatic, and ready for the couch.'
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // SCENE 10: FALLING ASLEEP ON JAMEY'S COUCH IN ASTORIA
+      // Order: Jamey, Carmen, Rachel, Alex
+      // -----------------------------------------------------------------------
+      {
+        id: 'astoria_couch_substack',
+        timestamp: '11 / 11 • 4:10 AM',
+        location: 'JAMEY’S COUCH • ASTORIA, QUEENS',
+        title: 'Sex and the City in the Background',
+        prose: [
+          'Halal platters and Champion Pizza boxes are cleared away, makeup is wiped off, and everyone is piled onto Jamey’s couch in Astoria in oversized tees with classic Sex and the City playing softly on the TV as the sky outside begins to turn pale blue.',
+          'Right before falling asleep, someone scrolls Substack on her phone and reads four headlines aloud.'
+        ],
+        question: 'Pick the Substack headline you’d click (or write) first before falling asleep on Jamey’s couch:',
+        choices: [
+          {
+            label: 'A. Ten Tips to Stay as the Primary in a Polycule (And Why Most People Lack the Boundaries for It)',
+            archetype: 'jamey',
+            commentary: 'Logged for Jamey: policy, boundaries, and leadership until the credits roll.'
+          },
+          {
+            label: 'B. Can Carrie Bradshaw Survive 2026? The Reasons Why Gen Z City Girls Are Not On Dating Apps?',
+            archetype: 'carmen',
+            commentary: 'Logged for Carmen: closing out Saturday with pure 2026 realism.'
+          },
+          {
+            label: 'C. Married and Divorced by 25: Why Our Generation Is Terrified of Real Commitment',
+            archetype: 'rachel',
+            commentary: 'Logged for Rachel: the final piece of your Saturday portrait falls into place.'
+          },
+          {
+            label: 'D. What Is Considered Flirting in 2026? A Field Guide to Nose Boops, Club Makeouts, and Zero Shame',
+            archetype: 'alex',
+            commentary: 'Logged for Alex: the ultimate field guide written from Jamey’s Astoria couch.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let currentSceneIndex = 0;
+    let activeBranch = null;
+    let activeBranchLabel = '';
+    let scores = { rachel: 0, jamey: 0, carmen: 0, alex: 0 };
+    let choiceMadeInCurrentScene = false;
+
+    // =========================================================================
+    // 4. MODAL CONTROLS (Clickable Rachel, Jamey, Carmen, Alex Dossiers)
+    // =========================================================================
+    function openCharacterModal(key) {
+      const char = CHARACTERS[key];
+      if (!char) return;
+
+      document.getElementById('modal-photo').src = char.photo;
+      document.getElementById('modal-photo').alt = char.name;
+      document.getElementById('modal-sign-age').textContent = char.signAge;
+      document.getElementById('modal-name').textContent = char.name;
+      document.getElementById('modal-role').textContent = char.role;
+      document.getElementById('modal-bio').textContent = char.bio;
+      document.getElementById('modal-vibe').textContent = char.vibe;
+
+      document.getElementById('character-modal').classList.remove('hidden');
+      const scrollBox = document.getElementById('modal-scroll-body');
+      if (scrollBox) scrollBox.scrollTop = 0;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCharacterModal();
+    });
+
+    function closeCharacterModal(event) {
+      if (!event || event.target.id === 'character-modal') {
+        document.getElementById('character-modal').classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & BRANCHING SCENE RENDERING
+    // =========================================================================
+    function startStory() {
+      currentSceneIndex = 0;
+      activeBranch = null;
+      activeBranchLabel = '';
+      scores = { rachel: 0, jamey: 0, carmen: 0, alex: 0 };
+      updateHeaderMeter();
+
+      document.getElementById('intro-screen').classList.add('hidden');
+      document.getElementById('ending-screen').classList.add('hidden');
+      document.getElementById('story-screen').classList.remove('hidden');
+
+      renderScene(currentSceneIndex);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetStory() {
+      currentSceneIndex = 0;
+      activeBranch = null;
+      activeBranchLabel = '';
+      scores = { rachel: 0, jamey: 0, carmen: 0, alex: 0 };
+      updateHeaderMeter();
+
+      document.getElementById('scene-indicator').textContent = 'FRONT PAGE';
+      document.getElementById('story-screen').classList.add('hidden');
+      document.getElementById('ending-screen').classList.add('hidden');
+      document.getElementById('intro-screen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resolveSceneData(scene) {
+      if (scene.branches && activeBranch && scene.branches[activeBranch]) {
+        return {
+          timestamp: scene.timestamp,
+          ...scene.branches[activeBranch]
+        };
+      }
+      return scene;
+    }
+
+    function replayStaggerAnimations(container) {
+      const animatedEls = container.querySelectorAll('.stagger-fade');
+      animatedEls.forEach((el) => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+
+    function formatSceneNumber(num) {
+      return num < 10 ? `0${num}` : `${num}`;
+    }
+
+    function renderScene(index) {
+      const rawScene = STORY_SCENES[index];
+      const scene = resolveSceneData(rawScene);
+      choiceMadeInCurrentScene = false;
+
+      // Update Masthead & Scene Metadata
+      document.getElementById('scene-indicator').textContent = `PAGE ${formatSceneNumber(index + 1)} / ${formatSceneNumber(STORY_SCENES.length)}`;
+      document.getElementById('scene-timestamp').textContent = scene.timestamp;
+      document.getElementById('scene-location').textContent = scene.location;
+      document.getElementById('scene-title').textContent = scene.title;
+      document.getElementById('scene-question').textContent = scene.question;
+
+      // Show active storyline path badge on branched/converged scenes
+      const branchWrapper = document.getElementById('branch-badge-wrapper');
+      const branchBadge = document.getElementById('branch-badge');
+      if (activeBranchLabel && index > 0) {
+        branchWrapper.classList.remove('hidden');
+        branchBadge.textContent = index <= 3
+          ? activeBranchLabel
+          : `${activeBranchLabel} • GROUP CONVERGENCE`;
+      } else {
+        branchWrapper.classList.add('hidden');
+      }
+
+      // Render Narrative Prose
+      const proseContainer = document.getElementById('scene-prose');
+      proseContainer.innerHTML = scene.prose
+        .map((paragraph, pIdx) => {
+          const delayClass = pIdx === 0 ? 'delay-220' : 'delay-340';
+          return `<p class="stagger-fade ${delayClass} ${pIdx === 0 ? 'drop-cap' : ''}">${paragraph}</p>`;
+        })
+        .join('');
+
+      // Hide Editorial Note Panel until user picks
+      const feedbackPanel = document.getElementById('poll-feedback');
+      feedbackPanel.classList.add('hidden');
+
+      // Update Next Button label on final scene
+      const nextBtn = document.getElementById('next-scene-btn');
+      nextBtn.textContent = index === STORY_SCENES.length - 1
+        ? 'See Your Astoria Couch Verdict →'
+        : 'Continue Saturday →';
+
+      // Render Choices (Crisp Newspaper Boxes or 2x2 Outfit Contact Sheet)
+      const choicesContainer = document.getElementById('choices-container');
+      choicesContainer.innerHTML = '';
+
+      if (scene.layout === 'outfit-grid') {
+        choicesContainer.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 stagger-fade delay-580';
+        scene.choices.forEach((choice, cIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-card group text-left bg-newsprint border-2 border-ink overflow-hidden flex flex-col cursor-pointer focus:outline-none';
+          btn.innerHTML = `
+            <div class="w-full aspect-[3/4] bg-newsprintDark overflow-hidden border-b-2 border-ink">
+              <img
+                src="${choice.image}"
+                alt="${choice.imageAlt || choice.label}"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 block newsprint-photo"
+              />
+            </div>
+            <div class="p-3.5 sm:p-4 flex items-center justify-between gap-2 bg-newsprint">
+              <span class="choice-badge font-mono text-xs font-bold uppercase px-2.5 py-0.5 border border-ink bg-newsprintDark">
+                FIG. 0${cIdx + 1}
+              </span>
+              <span class="choice-label font-mono text-xs font-bold uppercase tracking-wider text-ink">
+                ${choice.label}
+              </span>
+            </div>
+          `;
+          btn.onclick = () => handleChoice(cIdx);
+          choicesContainer.appendChild(btn);
+        });
+      } else {
+        choicesContainer.className = 'space-y-3 mb-8 stagger-fade delay-580';
+        scene.choices.forEach((choice, cIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-card w-full text-left p-4 sm:p-5 bg-newsprint border-2 border-ink flex items-start gap-3.5 cursor-pointer focus:outline-none';
+          btn.innerHTML = `
+            <span class="choice-badge font-mono text-xs font-bold uppercase px-2 py-0.5 border border-ink bg-newsprintDark shrink-0 mt-0.5">
+              0${cIdx + 1}
+            </span>
+            <span class="choice-label font-body text-base sm:text-lg text-ink leading-relaxed">
+              ${choice.label}
+            </span>
+          `;
+          btn.onclick = () => handleChoice(cIdx);
+          choicesContainer.appendChild(btn);
+        });
+      }
+
+      const storyScreen = document.getElementById('story-screen');
+      replayStaggerAnimations(storyScreen);
+    }
+
+    function handleChoice(choiceIdx) {
+      if (choiceMadeInCurrentScene) return;
+      choiceMadeInCurrentScene = true;
+
+      const scene = resolveSceneData(STORY_SCENES[currentSceneIndex]);
+      const selectedChoice = scene.choices[choiceIdx];
+
+      if (selectedChoice.branchKey) {
+        activeBranch = selectedChoice.branchKey;
+        activeBranchLabel = selectedChoice.branchBadge || '';
+      }
+
+      scores[selectedChoice.archetype] += 1;
+      updateHeaderMeter();
+
+      const buttons = document.getElementById('choices-container').querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === choiceIdx) {
+          btn.classList.add('bg-ink', 'text-newsprint', 'border-ink');
+          btn.classList.remove('bg-newsprint');
+          const badge = btn.querySelector('.choice-badge');
+          const label = btn.querySelector('.choice-label');
+          if (badge) {
+            badge.classList.remove('bg-newsprintDark', 'border-ink');
+            badge.classList.add('bg-crimson', 'text-white', 'border-crimson');
+          }
+          if (label) {
+            label.classList.remove('text-ink');
+            label.classList.add('text-newsprint');
+          }
+        } else {
+          btn.classList.add('opacity-45');
+        }
+      });
+
+      const matchedChar = CHARACTERS[selectedChoice.archetype];
+      document.getElementById('poll-archetype-tag').textContent = `+1 ${matchedChar.name.toUpperCase()}`;
+      document.getElementById('poll-commentary').textContent = selectedChoice.commentary;
+
+      const feedbackPanel = document.getElementById('poll-feedback');
+      feedbackPanel.classList.remove('hidden');
+      feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Log choice to backend and show what % of players picked it
+fetch('/api/choice', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    sceneId: STORY_SCENES[currentSceneIndex].id,
+    choiceLabel: selectedChoice.label,
+    archetype: selectedChoice.archetype,
+    branch: activeBranch
+  })
+}).catch(() => {});
+    }
+
+    function nextScene() {
+      if (currentSceneIndex < STORY_SCENES.length - 1) {
+        currentSceneIndex += 1;
+        renderScene(currentSceneIndex);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showEnding();
+      }
+    }
+
+    // =========================================================================
+    // 6. ARCHETYPE TELEMETRY & ENDING VERDICT
+    // =========================================================================
+    function updateHeaderMeter() {
+      const total = scores.rachel + scores.jamey + scores.carmen + scores.alex;
+      if (total === 0) {
+        document.getElementById('leading-archetype-label').textContent = 'UNASSIGNED';
+        document.getElementById('bar-rachel').style.width = '25%';
+        document.getElementById('bar-jamey').style.width = '25%';
+        document.getElementById('bar-carmen').style.width = '25%';
+        document.getElementById('bar-alex').style.width = '25%';
+        return;
+      }
+
+      const pctRachel = Math.round((scores.rachel / total) * 100);
+      const pctJamey = Math.round((scores.jamey / total) * 100);
+      const pctCarmen = Math.round((scores.carmen / total) * 100);
+      const pctAlex = Math.max(0, 100 - (pctRachel + pctJamey + pctCarmen));
+
+      document.getElementById('bar-rachel').style.width = `${pctRachel}%`;
+      document.getElementById('bar-jamey').style.width = `${pctJamey}%`;
+      document.getElementById('bar-carmen').style.width = `${pctCarmen}%`;
+      document.getElementById('bar-alex').style.width = `${pctAlex}%`;
+
+      const leaderKey = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
+      document.getElementById('leading-archetype-label').textContent = CHARACTERS[leaderKey].name.toUpperCase();
+    }
+
+    function showEnding() {
+      document.getElementById('story-screen').classList.add('hidden');
+      const endingScreen = document.getElementById('ending-screen');
+      endingScreen.classList.remove('hidden');
+      document.getElementById('scene-indicator').textContent = 'SUNDAY EDITION';
+
+      const winnerKey = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
+      const winner = CHARACTERS[winnerKey];
+
+      document.getElementById('result-headline').textContent = `You Are ${winner.name}`;
+      document.getElementById('result-subtitle').textContent = winner.resultSubtitle;
+      document.getElementById('result-photo').src = winner.photo;
+      document.getElementById('result-photo').alt = winner.name;
+      document.getElementById('result-traits-badge').textContent = winner.signAge;
+      document.getElementById('result-card-name').textContent = `${winner.name} — ${winner.role}`;
+      document.getElementById('result-card-bio').textContent = winner.bio;
+
+      const total = Math.max(1, scores.rachel + scores.jamey + scores.carmen + scores.alex);
+      const breakdownContainer = document.getElementById('archetype-bars-container');
+      breakdownContainer.innerHTML = '';
+
+      const orderedKeys = ['rachel', 'jamey', 'carmen', 'alex'].sort((a, b) => scores[b] - scores[a]);
+      orderedKeys.forEach((key) => {
+        const char = CHARACTERS[key];
+        const pct = Math.round((scores[key] / total) * 100);
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex justify-between items-center font-mono text-xs mb-1.5">
+            <span class="font-bold text-ink">${char.name.toUpperCase()} <span class="text-muted font-normal">(${char.signAge})</span></span>
+            <span class="font-bold text-ink">${pct}%</span>
+          </div>
+          <div class="w-full h-3 bg-newsprint border border-ink overflow-hidden">
+            <div class="h-full ${char.colorClass} transition-all duration-700" style="width: ${pct}%"></div>
+          </div>
+        `;
+        breakdownContainer.appendChild(row);
+      });
+
+      document.getElementById('column-title').textContent = winner.columnTitle;
+      document.getElementById('column-pullquote').textContent = winner.pullQuote;
+      document.getElementById('custom-column-body').innerHTML = winner.columnParagraphs
+        .map((p, idx) => `<p class="${idx === 0 ? 'drop-cap' : ''}">${p}</p>`)
+        .join('');
+
+      replayStaggerAnimations(endingScreen);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Save completed run and fetch global archetype distribution
+fetch('/api/complete', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    winner: winnerKey,
+    branch: activeBranch,
+    scores
+  })
+})
+  .then(() => fetch('/api/stats'))
+  .then((res) => res.json())
+  .then((data) => {
+    console.log('Live Global Dataset:', data);
+    // You can render data.winners & data.choices into a "NYC Reader Poll" box on the ending screen!
+  })
+  .catch(() => {});
+    }
+
+    function copyResultToClipboard() {
+      const winnerKey = Object.keys(scores).reduce((a, b) => (scores[a] >= scores[b] ? a : b));
+      const winner = CHARACTERS[winnerKey];
+      const summary = `AND JUST LIKE THAT... 2026 (Astoria Edition): I got ${winner.name} (${winner.signAge})! ${winner.pullQuote}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+  </script>
+</body>
+</html>
